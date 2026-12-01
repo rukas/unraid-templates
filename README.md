@@ -19,8 +19,11 @@ Then go to **Docker → Add Container** and pick it from the **Template** list.
 
 ## Riparr notes
 
-- It needs an optical drive passed through to the container. The template passes `/dev/sr0`;
-  run `ls /dev/sr*` on the server if yours is different.
+- The **Optical drive** field passes `/dev/sr0` into the container. Run `ls /dev/sr*` on the
+  server if yours is different.
+- If the server has no drive and every drive is on a Riparr Agent, click **Remove** next to
+  **Optical drive** and set **Use this server's drives** to `false`. Leaving the field blank
+  doesn't work: Unraid still passes an empty device, and the container won't start.
 - MakeMKV isn't in the image. The container downloads and builds it on first start, which takes
   a few minutes, and you have to set **Accept MakeMKV EULA** to `yes` first.
 - Every Riparr setting is in the template too, under **Show more settings**, blank by default.
