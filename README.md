@@ -28,11 +28,7 @@ Then go to **Docker → Add Container** and pick it from the **Template** list.
   a few minutes, and you have to set **Accept MakeMKV EULA** to `yes` first.
 - Every Riparr setting is in the template too, under **Show more settings**, blank by default.
   Blank means Riparr uses what you set on its Settings page; filling one in overrides that setting
-  and locks it on the Settings page. The variables have short names like `PLEX_TOKEN` and
-  `AI_MODEL`.
-- The web page is on port 5193. Riparr used port 8080 before. If you installed it then, click
-  **Edit** next to **WebUI Port** after updating and set its container port to 5193. The host port
-  can stay 8080 if you want to keep your old address.
+  and locks it on the Settings page.
 - Riparr has no login of its own. Keep it on your home network.
 
 Problems with a template or the app: [open an issue on the app's repository](https://github.com/rukas/riparr/issues).

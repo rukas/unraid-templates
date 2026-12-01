@@ -11,10 +11,7 @@
   ownership; the container's entrypoint also grants that user access to the drive.
 
   Every Riparr setting is also here as an advanced variable, blank by default. Blank means "use the
-  Settings page"; a value overrides that setting and locks its field in the UI. The variables use
-  Riparr's short names (PLEX_TOKEN); the long Riparr__Plex__Token form still works in the app.
-
-  The web UI listens on 5193 (images before the short names used 8080).
+  Settings page"; a value overrides that setting and locks its field in the UI.
 -->
 <Container version="2">
   <Name>Riparr</Name>
