@@ -2,9 +2,11 @@
 <!--
   Unraid Community Applications template for Riparr (https://github.com/rukas/riparr).
 
-  Hardware: this app needs an optical drive passed through. The default
-  ExtraParams passes /dev/sr0; change it if your drive is a different node
-  (check `ls /dev/sr*` on the Unraid host). PUID/PGID/UMASK follow the Unraid
+  Hardware: the "Optical drive" Device field passes /dev/sr0; change it if your drive is a
+  different node (check `ls /dev/sr*` on the Unraid host). With no drive in the server (every
+  drive on a Riparr Agent), Remove that field: dockerMan still passes an empty Device field as
+  an empty device (and an empty value falls back to the default), so blanking it doesn't work.
+  PUID/PGID/UMASK follow the Unraid
   convention (nobody:users = 99:100) so rips land on the share with correct
   ownership; the container's entrypoint also grants that user access to the drive.
 
@@ -21,23 +23,24 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/rukas/riparr/issues</Support>
   <Project>https://github.com/rukas/riparr</Project>
-  <Overview>Insert a disc, scan it, see titles with proper names resolved from TheDiscDB, tick the ones to keep, and rip with live progress. Blazor Server UI. MakeMKV is not bundled: on first start the container downloads it from makemkv.com and compiles it into /config (a few minutes, once per MakeMKV version), after you accept the MakeMKV EULA. Pass an optical drive through with --device=/dev/sr0 and map /movies + /tv to the library folders Plex watches (plus /identify for staging unidentified rips).</Overview>
+  <Overview>Insert a disc, scan it, see titles with proper names resolved from TheDiscDB, tick the ones to keep, and rip with live progress. Blazor Server UI. MakeMKV is not bundled: on first start the container downloads it from makemkv.com and compiles it into /config (a few minutes, once per MakeMKV version), after you accept the MakeMKV EULA. Set Optical drive to your Blu-ray/DVD drive (usually /dev/sr0) and map /movies + /tv to the library folders Plex watches (plus /identify for staging unidentified rips).</Overview>
   <Category>MediaApp:Video Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rukas/unraid-templates/main/riparr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rukas/unraid-templates/main/icons/riparr.png</Icon>
-  <ExtraParams>--device=/dev/sr0</ExtraParams>
+  <ExtraParams/>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>
   <DonateText/>
   <DonateLink/>
-  <Requires>An optical drive (Blu-ray/DVD) passed through with --device=/dev/sr0.</Requires>
+  <Requires>A Blu-ray/DVD drive, either in this server (the Optical drive field) or in a Windows PC running a Riparr Agent.</Requires>
   <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Web UI port" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/riparr" Mode="rw" Description="Persistent app data: Riparr's settings, releases, covers and models (in data/) plus the compiled MakeMKV, so neither is lost or rebuilt on container updates" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/riparr</Config>
   <Config Name="Movie library" Target="/movies" Default="/mnt/user/Media/Movies" Mode="rw" Description="The movie library folder Plex/Jellyfin watches — matched movie rips + promoted rips land here" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Media/Movies</Config>
   <Config Name="TV library" Target="/tv" Default="/mnt/user/Media/TV" Mode="rw" Description="The TV library folder Plex/Jellyfin watches — matched series rips + promoted rips land here" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Media/TV</Config>
   <Config Name="Identify staging" Target="/identify" Default="/mnt/user/appdata/riparr/identify" Mode="rw" Description="Temp staging where unidentified discs are ripped for watching/naming before being promoted into the library" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/riparr/identify</Config>
+  <Config Name="Optical drive" Target="" Default="/dev/sr0" Mode="" Description="The Blu-ray/DVD drive to pass in. Run ls /dev/sr* on the server to find yours. If the server has no drive (every drive is on a Riparr Agent), click Remove next to this field: leaving it blank won't work." Type="Device" Display="always" Required="false" Mask="false">/dev/sr0</Config>
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for file ownership (Unraid default 99 = nobody)" Type="Variable" Display="always" Required="true" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for file ownership (Unraid default 100 = users)" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
   <Config Name="Accept MakeMKV EULA" Target="MAKEMKV_ACCEPT_EULA" Default="" Mode="" Description="Set to yes to accept the MakeMKV EULA (https://www.makemkv.com/eula/). Riparr downloads and compiles MakeMKV on first start and won't start without it, unless every drive is on a Riparr Agent (Use this server's drives = false)." Type="Variable" Display="always" Required="false" Mask="false"></Config>
@@ -45,7 +48,7 @@
   <Config Name="MakeMKV Version" Target="MAKEMKV_VERSION" Default="" Mode="" Description="Optional MakeMKV version to use, like 1.18.1. Blank uses the version this image pins. When it differs from the installed one, Riparr downloads and compiles it on the next start; if that fails, the installed version keeps working. Settings › MakeMKV shows the result." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="UMASK" Target="UMASK" Default="022" Mode="" Description="Umask for created files" Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
   <Config Name="Riparr Agents" Target="Riparr__Agents__Enabled" Default="false" Mode="" Description="Accept Riparr Agents: Windows PCs that lend this server their Blu-ray/DVD drives. Pair them in Settings › Agents." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
-  <Config Name="Use this server's drives" Target="Riparr__Drives__Local" Default="true" Mode="" Description="Rip from drives passed into this container. Set false (and remove --device from Extra Parameters) when every drive is on a Riparr Agent." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Use this server's drives" Target="Riparr__Drives__Local" Default="true" Mode="" Description="Rip from drives passed into this container. Set false (and Remove the Optical drive field) when every drive is on a Riparr Agent." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
   <Config Name="Min Title Length (sec)" Target="Riparr__MakeMkv__MinLengthSeconds" Default="" Mode="" Description="Ignore titles shorter than this many seconds (MakeMKV --minlength). Default 20. Leave blank to set it on the Settings page instead; a value here overrides and locks that field." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Min Free Space (GB)" Target="Riparr__Output__MinFreeSpaceGb" Default="" Mode="" Description="Free space that must remain on the library drive after a rip; 0 turns the floor off. Default 0. Leave blank to set it on the Settings page instead; a value here overrides and locks that field." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Skip Cover Image" Target="Riparr__Output__SkipCoverImageCopy" Default="" Mode="" Description="true skips saving the cover image (front.jpg) into each rip folder. Default false. Leave blank to set it on the Settings page instead; a value here overrides and locks that field." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
