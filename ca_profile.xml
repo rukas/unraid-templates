@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maintainer profile shown in Unraid Community Applications. -->
+<CommunityApplications>
+  <Profile>Templates for my own projects. Riparr rips Blu-rays, DVDs and 4K UHD discs with MakeMKV and files them into your Plex or Jellyfin library with the right names.</Profile>
+  <Icon>https://github.com/rukas.png</Icon>
+  <WebPage>https://github.com/rukas</WebPage>
+</CommunityApplications>
