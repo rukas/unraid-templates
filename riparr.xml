@@ -3,8 +3,11 @@
   Unraid Community Applications template for Riparr (https://github.com/rukas/riparr).
 
   Hardware: the "Optical drive" Device field passes /dev/sr0; change it if your drive is a
-  different node (check `ls /dev/sr*` on the Unraid host). With no drive in the server (every
-  drive on a Riparr Agent), Remove that field: dockerMan still passes an empty Device field as
+  different node (check `ls /dev/sr*` on the Unraid host). "Optical drive (SCSI generic)" passes
+  the drive's sg node, which MakeMKV reads the disc through (without it, scans find no titles).
+  Hard disks get sg nodes too, so it isn't always /dev/sg0: `ls /sys/block/sr0/device/scsi_generic`
+  prints the right one. With no drive in the server (every drive on a Riparr Agent), Remove both
+  fields: dockerMan still passes an empty Device field as
   an empty device (and an empty value falls back to the default), so blanking it doesn't work.
   PUID/PGID/UMASK follow the Unraid
   convention (nobody:users = 99:100) so rips land on the share with correct
@@ -41,6 +44,7 @@
   <Config Name="TV library" Target="/tv" Default="/mnt/user/Media/TV" Mode="rw" Description="The TV library folder Plex/Jellyfin watches — matched series rips + promoted rips land here" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Media/TV</Config>
   <Config Name="Identify staging" Target="/identify" Default="/mnt/user/appdata/riparr/identify" Mode="rw" Description="Temp staging where unidentified discs are ripped for watching/naming before being promoted into the library" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/riparr/identify</Config>
   <Config Name="Optical drive" Target="" Default="/dev/sr0" Mode="" Description="Not needed? Click Remove next to this field (turn on Advanced View if you can't see it). Blanking it won't work: Unraid puts /dev/sr0 back and the container won't start without that drive. Otherwise, this is the Blu-ray/DVD drive to pass in; run ls /dev/sr* on the server to find yours." Type="Device" Display="always" Required="false" Mask="false">/dev/sr0</Config>
+  <Config Name="Optical drive (SCSI generic)" Target="" Default="/dev/sg0" Mode="" Description="Not needed? Click Remove next to this field too. Otherwise, this is the SCSI generic node of the same drive; MakeMKV reads discs through it and finds no titles without it. Hard disks have these nodes too, so it isn't always sg0: run ls /sys/block/sr0/device/scsi_generic on the server and use the name it prints." Type="Device" Display="always" Required="false" Mask="false">/dev/sg0</Config>
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for file ownership (Unraid default 99 = nobody)" Type="Variable" Display="always" Required="true" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for file ownership (Unraid default 100 = users)" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
   <Config Name="Accept MakeMKV EULA" Target="MAKEMKV_ACCEPT_EULA" Default="" Mode="" Description="Set to yes to accept the MakeMKV EULA (https://www.makemkv.com/eula/). Riparr downloads and compiles MakeMKV on first start and won't start without it, unless every drive is on a Riparr Agent (Use this server's drives = false)." Type="Variable" Display="always" Required="false" Mask="false"></Config>
